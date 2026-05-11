@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🐱 Mochi's Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --pink:    #ff8fab;
+      --pink2:   #ffb3c6;
+      --pink3:   #ffd6e0;
+      --peach:   #ffc8a2;
+      --yellow:  #ffeaa7;
+      --mint:    #a8edca;
+      --lavender:#d4b8f0;
+      --sky:     #b8e4f9;
+      --cream:   #fff9f5;
+      --brown:   #5c3d2e;
+      --text:    #4a3728;
+      --white:   #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E🐾%3C/text%3E%3C/svg%3E") 8 8, auto;
+    }
+
+    /* ===== FLOATING PAWS BG ===== */
+    .paws-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .paw {
+      position: absolute;
+      font-size: 1.5rem;
+      opacity: 0.08;
+      animation: driftPaw linear infinite;
+    }
+
+    @keyframes driftPaw {
+      0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.08; }
+      90%  { opacity: 0.08; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2.5rem;
+      background: rgba(255,249,245,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 2.5px dashed var(--pink2);
+    }
+
+    .nav-logo {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--pink);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.4rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text);
+      background: var(--white);
+      border: 2px solid var(--pink2);
+      border-radius: 100px;
+      padding: 0.3rem 1rem;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .nav-links a:hover {
+      background: var(--pink);
+      color: white;
+      border-color: var(--pink);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(255,143,171,0.4);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 7rem 2rem 4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Polka dot pattern */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, var(--pink2) 1.5px, transparent 1.5px);
+      background-size: 40px 40px;
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    .hero-avatar {
+      position: relative;
+      margin-bottom: 2rem;
+      animation: bounceIn 0.8s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+
+    .avatar-circle {
+      width: 160px;
+      height: 160px;
+      background: linear-gradient(135deg, var(--pink3), var(--pink2));
+      border-radius: 50%;
+      border: 4px solid var(--white);
+      box-shadow: 0 0 0 4px var(--pink), 0 16px 40px rgba(255,143,171,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5.5rem;
+      animation: catBob 3s ease-in-out infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Cat ears on avatar */
+    .avatar-circle::before,
+    .avatar-circle::after {
+      content: '';
+      position: absolute;
+      top: -14px;
+      width: 0; height: 0;
+      border-left: 20px solid transparent;
+      border-right: 20px solid transparent;
+      border-bottom: 30px solid var(--pink);
+      border-radius: 4px 4px 0 0;
+    }
+    .avatar-circle::before { left: 20px; transform: rotate(-8deg); }
+    .avatar-circle::after  { right: 20px; transform: rotate(8deg); }
+
+    @keyframes catBob {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+
+    .status-badge {
+      position: absolute;
+      bottom: 4px; right: 4px;
+      background: var(--mint);
+      border: 3px solid white;
+      border-radius: 50%;
+      width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--yellow);
+      border: 2px solid var(--peach);
+      border-radius: 100px;
+      padding: 0.3rem 1.1rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--brown);
+      margin-bottom: 1.2rem;
+      animation: fadeUp 0.5s ease 0.3s both;
+    }
+
+    .hero-name {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+      animation: fadeUp 0.5s ease 0.4s both;
+    }
+
+    .hero-name .wave { display: inline-block; animation: wave 1.5s ease-in-out infinite; }
+    @keyframes wave {
+      0%,100% { transform: rotate(0deg); }
+      25%      { transform: rotate(20deg); }
+      75%      { transform: rotate(-10deg); }
+    }
+
+    .hero-name .color-pink  { color: var(--pink); }
+    .hero-name .color-peach { color: #ff9966; }
+
+    .hero-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--pink);
+      margin-bottom: 1rem;
+      animation: fadeUp 0.5s ease 0.5s both;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #7a5c4f;
+      max-width: 520px;
+      margin: 0 auto 2rem;
+      animation: fadeUp 0.5s ease 0.6s both;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: center;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.5s ease 0.7s both;
+    }
+
+    .pill {
+      background: var(--white);
+      border: 2px solid var(--pink2);
+      border-radius: 100px;
+      padding: 0.35rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: all 0.2s;
+    }
+    .pill:hover {
+      background: var(--pink3);
+      transform: translateY(-2px) scale(1.05);
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 0.5s ease 0.8s both;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.8rem;
+      border-radius: 100px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-pink {
+      background: linear-gradient(135deg, var(--pink), #ff6b9d);
+      color: white;
+      box-shadow: 0 6px 20px rgba(255,107,157,0.45);
+    }
+    .btn-pink:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 10px 28px rgba(255,107,157,0.5); }
+
+    .btn-outline {
+      background: white;
+      color: var(--pink);
+      border: 2.5px solid var(--pink2);
+      box-shadow: 0 4px 14px rgba(255,143,171,0.2);
+    }
+    .btn-outline:hover { background: var(--pink3); transform: translateY(-3px); }
+
+    /* ===== SECTIONS ===== */
+    section { position: relative; z-index: 1; }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--pink3);
+      border-radius: 100px;
+      padding: 0.25rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    /* ===== ABOUT ===== */
+    #about {
+      padding: 6rem 2rem;
+      background: linear-gradient(180deg, var(--cream) 0%, #fff0f5 100%);
+    }
+
+    .about-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .about-card {
+      background: white;
+      border-radius: 28px;
+      border: 2.5px solid var(--pink2);
+      padding: 2.5rem;
+      box-shadow: 0 8px 30px rgba(255,143,171,0.15);
+      transition: transform 0.3s;
+    }
+    .about-card:hover { transform: translateY(-5px); }
+
+    .about-card h3 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .about-card p {
+      font-size: 0.97rem;
+      line-height: 1.8;
+      color: #7a5c4f;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .stat-box {
+      background: linear-gradient(135deg, var(--pink3), var(--lavender));
+      border-radius: 20px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      border: 2px solid var(--pink2);
+      transition: transform 0.2s;
+    }
+    .stat-box:hover { transform: scale(1.05); }
+
+    .stat-num {
+      font-family: 'Baloo 2', cursive;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--pink);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--brown);
+    }
+
+    /* ===== SERVICES ===== */
+    #services {
+      padding: 6rem 2rem;
+      background: white;
+    }
+
+    .services-grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--cream);
+      border-radius: 28px;
+      border: 2.5px solid transparent;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      padding: 2.5px;
+      background: linear-gradient(135deg, var(--pink), var(--lavender), var(--mint));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .service-card:hover::before { opacity: 1; }
+    .service-card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(255,143,171,0.2); }
+
+    .service-icon {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 1rem;
+      animation: none;
+      transition: transform 0.3s;
+    }
+    .service-card:hover .service-icon { transform: scale(1.2) rotate(-5deg); }
+
+    .service-card h3 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+      color: var(--text);
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: #7a5c4f;
+    }
+
+    .service-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      background: var(--pink3);
+      color: var(--pink);
+      border-radius: 100px;
+      padding: 0.2rem 0.8rem;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    /* ===== PORTFOLIO ===== */
+    #portfolio {
+      padding: 6rem 2rem;
+      background: linear-gradient(180deg, #fff0f5 0%, var(--cream) 100%);
+    }
+
+    .portfolio-grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2.5px solid var(--pink2);
+      box-shadow: 0 6px 24px rgba(255,143,171,0.12);
+      transition: all 0.3s;
+    }
+    .project-card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(255,143,171,0.25); }
+
+    .project-thumb {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-thumb .thumb-emoji {
+      z-index: 1;
+      position: relative;
+      transition: transform 0.3s;
+    }
+    .project-card:hover .thumb-emoji { transform: scale(1.2) rotate(-5deg); }
+
+    .project-body { padding: 1.5rem; }
+
+    .project-body h3 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+
+    .project-body p {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #7a5c4f;
+      margin-bottom: 1rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .project-tags span {
+      background: var(--sky);
+      color: #2980b9;
+      border-radius: 100px;
+      padding: 0.15rem 0.7rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* ===== SKILLS ===== */
+    #skills {
+      padding: 6rem 2rem;
+      background: white;
+    }
+
+    .skills-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .skill-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .skill-name {
+      font-weight: 800;
+      font-size: 0.9rem;
+      width: 180px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .skill-bar-wrap {
+      flex: 1;
+      background: var(--pink3);
+      border-radius: 100px;
+      height: 16px;
+      overflow: hidden;
+      border: 2px solid var(--pink2);
+    }
+
+    .skill-bar {
+      height: 100%;
+      border-radius: 100px;
+      background: linear-gradient(90deg, var(--pink), var(--lavender));
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .skill-pct {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--pink);
+      width: 40px;
+      text-align: right;
+    }
+
+    /* ===== CONTACT ===== */
+    #contact {
+      padding: 6rem 2rem;
+      background: linear-gradient(135deg, var(--pink3) 0%, var(--lavender) 50%, var(--sky) 100%);
+      text-align: center;
+    }
+
+    .contact-card {
+      background: white;
+      border-radius: 32px;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 3rem 2.5rem;
+      border: 3px solid var(--pink2);
+      box-shadow: 0 20px 60px rgba(255,143,171,0.25);
+    }
+
+    .contact-card p {
+      font-size: 1rem;
+      color: #7a5c4f;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.5rem;
+      border-radius: 100px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 2.5px solid var(--pink2);
+      background: var(--cream);
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    .contact-link:hover {
+      background: var(--pink);
+      color: white;
+      border-color: var(--pink);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 20px rgba(255,143,171,0.4);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--brown);
+      color: var(--pink2);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+
+    footer span { color: var(--pink); }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes bounceIn {
+      0%   { transform: scale(0.3); opacity: 0; }
+      60%  { transform: scale(1.1); }
+      80%  { transform: scale(0.95); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== FLOATING HEARTS ===== */
+    .hearts-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      font-size: 1.1rem;
+      opacity: 0;
+      animation: floatHeart 4s ease-in-out infinite;
+    }
+
+    @keyframes floatHeart {
+      0%   { transform: translateY(0) scale(0.5); opacity: 0; }
+      20%  { opacity: 0.6; }
+      80%  { opacity: 0.3; }
+      100% { transform: translateY(-100px) scale(1.2); opacity: 0; }
+    }
+
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--pink2); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--pink); }
+
+    @media (max-width: 700px) {
+      nav { padding: 0.9rem 1.2rem; }
+      .nav-links { gap: 0.3rem; }
+      .nav-links a { padding: 0.25rem 0.7rem; font-size: 0.78rem; }
+      .about-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- FLOATING PAWS -->
+<div class="paws-bg" id="pawsBg"></div>
+<div class="hearts-container" id="heartsCont"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">🐾 Mochi</a>
+  <ul class="nav-links">
+    <li><a href="#about">🌸 About</a></li>
+    <li><a href="#services">✨ Services</a></li>
+    <li><a href="#portfolio">🎀 Work</a></li>
+    <li><a href="#contact">💌 Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-avatar">
+    <div class="avatar-circle">🐱</div>
+    <div class="status-badge">✨</div>
+  </div>
+
+  <div class="hero-tag">🐾 Available for cuddles & commissions</div>
+
+  <h1 class="hero-name">
+    Hi, I'm <span class="color-pink">Mochi</span>! <span class="wave">🐾</span>
+  </h1>
+
+  <p class="hero-title">Professional Cat Caretaker & Feline Enthusiast</p>
+
+  <p class="hero-desc">
+    I dedicate my life to making cats the happiest, fluffiest, most loved creatures on the planet 🌸
+    From grooming to playtime, nutrition to cuddle therapy — I've got it all covered with love!
+  </p>
+
+  <div class="hero-pills">
+    <span class="pill">🛁 Cat Grooming</span>
+    <span class="pill">🍣 Nutrition Care</span>
+    <span class="pill">🏥 Health Monitoring</span>
+    <span class="pill">😴 Cuddle Expert</span>
+    <span class="pill">🎮 Enrichment Play</span>
+    <span class="pill">🏡 Home Boarding</span>
+  </div>
+
+  <div class="hero-cta">
+    <a href="#portfolio" class="btn btn-pink">🎀 See My Work</a>
+    <a href="#contact" class="btn btn-outline">💌 Reach Out</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <div class="section-label">🌸 Who am I?</div>
+    <h2 class="section-title">A Little About Me~</h2>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-card reveal">
+      <h3>🐱 My Story</h3>
+      <p>
+        Ever since I was little, cats have been my everything! What started as fostering one rescue cat quickly turned into a full-time love affair with all things feline. 
+        I've cared for over 50+ cats and counting, each one teaching me something new about patience, love, and the power of a good chin scratch. 
+        My home is basically a cozy cat sanctuary now — and I wouldn't have it any other way! ✨
+      </p>
+    </div>
+
+    <div class="stats-grid reveal">
+      <div class="stat-box">
+        <span class="stat-num">50+</span>
+        <span class="stat-label">🐾 Cats Cared For</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">3+</span>
+        <span class="stat-label">🌸 Years Experience</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">💖 Love Given</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">∞</span>
+        <span class="stat-label">😸 Happy Purrs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header reveal">
+    <div class="section-label">✨ What I do</div>
+    <h2 class="section-title">My Purr-fect Services</h2>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-icon">🛁</span>
+      <h3>Grooming & Spa</h3>
+      <p>Full grooming sessions including baths, blow-drying, brushing, nail trimming, and ear cleaning. Your kitty will look and feel fabulous!</p>
+      <span class="service-tag">Most Popular ⭐</span>
+    </div>
+
+    <div class="service-card reveal">
+      <span class="service-icon">🏡</span>
+      <h3>Home Boarding</h3>
+      <p>Going on a trip? Your cat stays in my cozy home — not a cage! Full free-roam with lots of love, play, and daily photo updates for you.</p>
+      <span class="service-tag">Owner Fav 💕</span>
+    </div>
+
+    <div class="service-card reveal">
+      <span class="service-icon">🍱</span>
+      <h3>Nutrition Guidance</h3>
+      <p>Customized meal plans based on your cat's age, weight, and health. Raw, wet, or dry — I'll help you find the perfect diet balance.</p>
+      <span class="service-tag">Health 🌿</span>
+    </div>
+
+    <div class="service-card reveal">
+      <span class="service-icon">🎮</span>
+      <h3>Enrichment & Play</h3>
+      <p>Engaging playtime sessions designed to stimulate your cat's mind and body. Interactive toys, puzzle feeders, and pure joy!</p>
+      <span class="service-tag">Fun Time 🎉</span>
+    </div>
+
+    <div class="service-card reveal">
+      <span class="service-icon">🏥</span>
+      <h3>Health Monitoring</h3>
+      <p>Daily health checks, medication administration, and vet coordination. I'll notice the little things that matter before they become big things.</p>
+      <span class="service-tag">Care First 💊</span>
+    </div>
+
+    <div class="service-card reveal">
+      <span class="service-icon">🐾</span>
+      <h3>Kitten Socialization</h3>
+      <p>Help your new baby cat get comfortable with humans and the world. Early socialization leads to a confident, friendly adult cat!</p>
+      <span class="service-tag">Babies 🍼</span>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-header reveal">
+    <div class="section-label">🎀 My babies</div>
+    <h2 class="section-title">Featured Cat Clients</h2>
+  </div>
+
+  <div class="portfolio-grid">
+    <div class="project-card reveal">
+      <div class="project-thumb" style="background: linear-gradient(135deg,#ffd6e0,#ffb3c6);">
+        <span class="thumb-emoji">🐈</span>
+      </div>
+      <div class="project-body">
+        <h3>Momo – Rescue Transformation</h3>
+        <p>Momo came in severely underweight and scared. After 3 months of dedicated care, love, and nutrition, she's now the fluffiest, most confident queen! 👑</p>
+        <div class="project-tags">
+          <span>Rescue</span><span>Nutrition</span><span>Rehab</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-thumb" style="background: linear-gradient(135deg,#d4b8f0,#b8e4f9);">
+        <span class="thumb-emoji">😸</span>
+      </div>
+      <div class="project-body">
+        <h3>Taro – Grooming Makeover</h3>
+        <p>Long-haired Persian Taro had the worst mats imaginable. His full spa transformation took 4 sessions and now he's basically royalty strutting around.</p>
+        <div class="project-tags">
+          <span>Grooming</span><span>Persian</span><span>Long-hair</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-thumb" style="background: linear-gradient(135deg,#a8edca,#ffeaa7);">
+        <span class="thumb-emoji">🐱</span>
+      </div>
+      <div class="project-body">
+        <h3>Butter – Anxiety Recovery</h3>
+        <p>Extremely anxious rescue cat who hid for weeks. Through patient socialization and enrichment work, Butter now greets visitors at the door! 🥺</p>
+        <div class="project-tags">
+          <span>Anxiety</span><span>Socialization</span><span>Enrichment</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header reveal">
+    <div class="section-label">💖 Expertise</div>
+    <h2 class="section-title">My Cat Care Skills</h2>
+  </div>
+
+  <div class="skills-container" id="skillsContainer">
+    <div class="skill-row reveal">
+      <div class="skill-name">🛁 Grooming</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="95"></div></div>
+      <div class="skill-pct">95%</div>
+    </div>
+    <div class="skill-row reveal">
+      <div class="skill-name">🍱 Nutrition</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="88"></div></div>
+      <div class="skill-pct">88%</div>
+    </div>
+    <div class="skill-row reveal">
+      <div class="skill-name">🏥 Health Care</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="82"></div></div>
+      <div class="skill-pct">82%</div>
+    </div>
+    <div class="skill-row reveal">
+      <div class="skill-name">🎮 Enrichment</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="90"></div></div>
+      <div class="skill-pct">90%</div>
+    </div>
+    <div class="skill-row reveal">
+      <div class="skill-name">💕 Cuddle Therapy</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="100" style="background: linear-gradient(90deg, var(--pink), #ff6b6b);"></div></div>
+      <div class="skill-pct">100%</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-card reveal">
+    <div style="font-size:3.5rem; margin-bottom:1rem;">🐾💌</div>
+    <h2 class="section-title" style="margin-bottom:1rem;">Let's Connect!</h2>
+    <p>
+      Have a kitty that needs love? Want to chat about cat care, boarding, or just share cute cat pics?
+      I'd absolutely love to hear from you! Let's make more cats happy together~ ✨🌸
+    </p>
+    <div class="contact-links">
+      <a href="mailto:mochi@catmail.com" class="contact-link">📧 Email Me</a>
+      <a href="#" class="contact-link">📸 Instagram</a>
+      <a href="#" class="contact-link">💬 WhatsApp</a>
+      <a href="#" class="contact-link">🐦 Twitter/X</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Made with <span>🐾</span> and lots of purrs by <span>Mochi</span> · 2025 · All cats loved equally 🐱
+</footer>
+
+<script>
+  // ===== FLOATING PAWS =====
+  const pawsBg = document.getElementById('pawsBg');
+  const pawEmojis = ['🐾','🐾','🐱','✨','🌸','💕'];
+  for (let i = 0; i < 20; i++) {
+    const el = document.createElement('div');
+    el.className = 'paw';
+    el.textContent = pawEmojis[Math.floor(Math.random() * pawEmojis.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.animationDuration = (8 + Math.random() * 12) + 's';
+    el.style.animationDelay = (Math.random() * 10) + 's';
+    el.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+    pawsBg.appendChild(el);
+  }
+
+  // ===== FLOATING HEARTS on click =====
+  document.addEventListener('click', (e) => {
+    const hearts = ['💖','💕','🐾','✨','🌸','😸','💗'];
+    for (let i = 0; i < 5; i++) {
+      const h = document.createElement('div');
+      h.className = 'floating-heart';
+      h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      h.style.left = (e.clientX - 10 + (Math.random()-0.5)*40) + 'px';
+      h.style.top  = (e.clientY - 10 + (Math.random()-0.5)*20) + 'px';
+      h.style.position = 'fixed';
+      h.style.pointerEvents = 'none';
+      h.style.zIndex = '9999';
+      h.style.fontSize = (0.9 + Math.random() * 0.8) + 'rem';
+      h.style.animationDelay = (Math.random() * 0.3) + 's';
+      h.style.animationDuration = (2.5 + Math.random()) + 's';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 4000);
+    }
+  });
+
+  // ===== SCROLL REVEAL =====
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // animate skill bars
+        const bar = e.target.querySelector('.skill-bar');
+        if (bar) bar.style.width = bar.dataset.w + '%';
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Also trigger skill bars when their parent section is visible
+  const skillObs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      document.querySelectorAll('.skill-bar').forEach(bar => {
+        bar.style.width = bar.dataset.w + '%';
+      });
+    }
+  }, { threshold: 0.3 });
+  const skillsSec = document.getElementById('skillsContainer');
+  if (skillsSec) skillObs.observe(skillsSec);
+</script>
+</body>
+</html>
